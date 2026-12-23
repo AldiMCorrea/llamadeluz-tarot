@@ -125,6 +125,7 @@ const SIGNOS = [
 const CARTA_ASTRAL = { activa: false, precio: null };
 
 const LIMPIEZA = { nombre: "Limpieza energética", precio: 10000 };
+const ABRECAMINOS = { nombre: "Abrecaminos", precio: 10000 };
 
 // Datos para transferir. Se muestran en "Forma de trabajo" y al mandar un pedido.
 const PAGO = { alias: "Llamadeluz", titular: "Celeste Micaela Lopez Jerez", banco: "Brubank" };

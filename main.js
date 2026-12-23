@@ -156,6 +156,8 @@ if (MOSTRAR_FIN_DE_ANIO) {
 // Limpieza energética
 $("#limpieza-precio").textContent = pesos(LIMPIEZA.precio);
 $("#limpieza-btn").onclick = () => pedir(LIMPIEZA.nombre, LIMPIEZA.precio);
+$("#abrecaminos-precio").textContent = pesos(ABRECAMINOS.precio);
+$("#abrecaminos-btn").onclick = () => pedir(ABRECAMINOS.nombre, ABRECAMINOS.precio);
 
 // Preguntas puntuales
 const escritas = [];
