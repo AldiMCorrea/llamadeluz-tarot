@@ -299,8 +299,10 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .agenda li b{font:400 1.8rem/1.1 var(--display)}
 .agenda .si li{background:var(--lamina-oro);color:var(--tinta)}
 .agenda .no li{border:1.5px dashed #8d6c31;color:#b5a582}
-.aviso-agenda{margin-top:.8rem;text-align:center}
-.aviso-agenda a{color:var(--claro)}
+.aviso-agenda{display:flex;align-items:center;gap:.9rem;width:fit-content;margin:1rem auto .6rem;padding:.8rem 1.2rem;border:1.5px solid #ff8a8a;border-radius:10px;background:#b3202c;color:#fff;font-weight:700;line-height:1.35}
+.aviso-agenda[hidden]{display:none}
+.aviso-agenda svg{flex:none;width:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aviso-agenda a{color:#fff;text-underline-offset:3px;white-space:nowrap}
 .proximamente{margin-top:1.8rem;padding:.9rem 1.2rem;border:1.5px dashed var(--oro);border-radius:12px;font-size:1.2rem}
 .proximamente b{display:block;font-size:1rem;color:var(--claro)}
 

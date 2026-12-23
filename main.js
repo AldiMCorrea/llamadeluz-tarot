@@ -146,7 +146,8 @@ if (MOSTRAR_FIN_DE_ANIO) {
       grupo("Días con disponibilidad", `De ${AGENDA.horario}.`, si, "si") +
       grupo("Sin disponibilidad", "Estos días Cele no trabaja.", no, "no");
     if (no.length) {
-      $("#aviso-agenda").innerHTML = `Cele no trabaja el ${enLista(no)} de ${AGENDA.nombreMes}. <a href="#agenda">Ver agenda</a>`;
+      $("#aviso-agenda").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 2.5V7M16 2.5V7M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>
+        <span>Cele no trabaja el ${enLista(no)} de ${AGENDA.nombreMes}. <a href="#agenda">Ver agenda</a></span>`;
       $("#aviso-agenda").hidden = false;
     }
   } else $("#agenda").remove();
