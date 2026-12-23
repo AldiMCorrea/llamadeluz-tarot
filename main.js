@@ -121,7 +121,36 @@ if (MOSTRAR_FIN_DE_ANIO) {
   $("#anio-preguntas").innerHTML = FIN_DE_ANIO.preguntas.map((p, i) => `<li style="--i:${i}">${p}</li>`).join("");
   $("#anio-precio").textContent = pesos(FIN_DE_ANIO.precio);
   $("#anio-btn").onclick = () => pedir(FIN_DE_ANIO.nombre, FIN_DE_ANIO.precio);
-} else $("#fin-de-anio").remove();
+  $("#promos-anio").innerHTML = PROMOS_FIN_DE_ANIO.map((p) => `
+    <div class="promo"><h3>${p.nombre}</h3>
+    <span class="precio">${pesos(p.precio)}<s aria-label="Por separado ${pesos(p.normal)}">${pesos(p.normal)}</s></span>
+    <button class="btn" data-id="${p.id}">Quiero esta promo</button></div>`).join("");
+  $("#promos-anio").addEventListener("click", (e) => {
+    const p = PROMOS_FIN_DE_ANIO.find((x) => x.id === e.target.dataset.id);
+    if (p) pedir(p.nombre + " (promo de fin de año)", p.precio);
+  });
+} else document.querySelectorAll('#fin-de-anio, #promo-fin-de-anio, a[href="#promo-fin-de-anio"]').forEach((e) => e.remove());
+
+// Agenda de fin de año: solo los días que faltan, según la fecha de Argentina
+{
+  const hoy = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+  const fecha = (d) => `${AGENDA.anio}-${String(AGENDA.mes).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const faltan = (dias) => dias.filter((d) => fecha(d) >= hoy);
+  const si = faltan(AGENDA.atiende), no = faltan(AGENDA.noAtiende);
+  const enLista = (dias) => dias.join(", ").replace(/, (\d+)$/, " y $1");
+  const semana = (d) => new Date(fecha(d) + "T12:00:00Z").toLocaleDateString("es-AR", { weekday: "short", timeZone: "UTC" }).replace(".", "");
+  const grupo = (titulo, nota, dias, clase) => dias.length ? `<div class="${clase}"><h3>${titulo}</h3>
+    <ul>${dias.map((d) => `<li><span>${semana(d)}</span><b>${d}</b></li>`).join("")}</ul><p>${nota}</p></div>` : "";
+  if (si.length || no.length) {
+    $("#agenda-grupos").innerHTML =
+      grupo("Días con disponibilidad", `De ${AGENDA.horario}.`, si, "si") +
+      grupo("Sin disponibilidad", "Estos días Cele no trabaja.", no, "no");
+    if (no.length) {
+      $("#aviso-agenda").innerHTML = `Cele no trabaja el ${enLista(no)} de ${AGENDA.nombreMes}. <a href="#agenda">Ver agenda</a>`;
+      $("#aviso-agenda").hidden = false;
+    }
+  } else $("#agenda").remove();
+}
 
 // Limpieza energética
 $("#limpieza-precio").textContent = pesos(LIMPIEZA.precio);

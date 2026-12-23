@@ -25,6 +25,19 @@ const LECTURAS = [
 const FIN_DE_ANIO = { id: "fin-de-anio", nombre: "Lectura de fin de año", precio: 6000,
   preguntas: ["¿Qué situación o patrón debo soltar?", "¿Qué parte de mí necesita sanar?", "¿Qué tengo que tener en cuenta para el próximo año?", "Pregunta libre"] };
 
+// Promos de fin de año. "normal" es lo que sale por separado.
+const PROMOS_FIN_DE_ANIO = [
+  { id: "limpieza-anio", nombre: "Limpieza energética + lectura de fin de año", precio: 14000, normal: 16000 },
+  { id: "abrecaminos-anio", nombre: "Abrecaminos + lectura de fin de año", precio: 14000, normal: 16000 },
+];
+
+// Agenda de fin de año. Los días que ya pasaron se ocultan solos, y toda la agenda después del último.
+const AGENDA = {
+  anio: 2026, mes: 12, nombreMes: "diciembre", horario: "12:00 a 23:00",
+  atiende: [22, 26, 28, 29],
+  noAtiende: [23, 24, 25, 30, 31],
+};
+
 // Cantidad de preguntas puntuales → precio
 const PUNTUALES = { 1: 3000, 2: 5000, 3: 8000, 4: 9000, 5: 10000 };
 
